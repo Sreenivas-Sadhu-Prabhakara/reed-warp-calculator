@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Reed &amp; warp calculator for handloom weavers · Open MSME</title>
+  <meta name="description" content="Enter reed count, cloth width, EPI/PPI, warp length and yarn count to get total ends, a dent-by-dent denting plan, warp and weft yarn weight and a yarn purchase figure — free, in your browser, for weavers in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Reed &amp; warp calculator for handloom weavers · Open MSME">
+  <meta property="og:description" content="Ends, denting plan, warp/weft yarn weight and yarn purchase from reed count, width, EPI/PPI, warp length and yarn count.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">reed &amp; warp</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Textiles · India &amp; Philippines</div>
+        <h1>Reed &amp; warp calculator for handloom weavers</h1>
+        <p class="lede">Set the loom before you wind a metre of yarn: total ends, a dent-by-dent denting plan, warp and weft yarn weight, and how much yarn to buy — checked, not done in the margin of a notebook.</p>
+        <div class="who">
+          <span class="pill">Handloom weavers &amp; warpers</span>
+          <span class="pill">Weaving masters &amp; students</span>
+          <span class="pill">Runs in your browser, no upload</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card" aria-label="Inputs">
+          <h2>Cloth</h2>
+          <div class="field">
+            <label>Width unit</label>
+            <div class="seg" role="group" aria-label="Width unit">
+              <button type="button" data-unit="in" aria-pressed="true">inches</button>
+              <button type="button" data-unit="cm" aria-pressed="false">cm</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="clothWidth">Cloth width <span class="hint">grey, off loom</span></label>
+              <div class="inp has-suf"><input type="number" id="clothWidth" min="0" step="any" inputmode="decimal"><span class="suf unit-w">in</span></div>
+            </div>
+            <div class="field">
+              <label for="contractionPct">Width contraction <span class="hint">reed → cloth</span></label>
+              <div class="inp has-suf"><input type="number" id="contractionPct" min="0" step="any" inputmode="decimal"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="epi">EPI <span class="hint">ends per inch, in cloth</span></label>
+              <div class="inp"><input type="number" id="epi" min="0" step="any" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="ppi">PPI <span class="hint">picks per inch, in cloth</span></label>
+              <div class="inp"><input type="number" id="ppi" min="0" step="any" inputmode="decimal"></div>
+            </div>
+          </div>
+
+          <h2 class="sec">Reed &amp; selvedge</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="reedSystem">Reed count system</label>
+              <select id="reedSystem"></select>
+            </div>
+            <div class="field">
+              <label for="reedCount">Reed count</label>
+              <div class="inp"><input type="number" id="reedCount" min="0" step="any" inputmode="decimal"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="selvEndsPerSide">Selvedge ends <span class="hint">each side, extra</span></label>
+              <div class="inp"><input type="number" id="selvEndsPerSide" min="0" step="1" inputmode="numeric"></div>
+            </div>
+            <div class="field">
+              <label for="selvEndsPerDent">Selvedge ends per dent</label>
+              <div class="inp"><input type="number" id="selvEndsPerDent" min="1" step="1" inputmode="numeric"></div>
+            </div>
+          </div>
+
+          <h2 class="sec">Warp</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="warpLengthM">Warp length</label>
+              <div class="inp has-suf"><input type="number" id="warpLengthM" min="0" step="any" inputmode="decimal"><span class="suf">m</span></div>
+            </div>
+            <div class="field">
+              <label for="loomWasteM">Loom waste <span class="hint">thrums, unwoven</span></label>
+              <div class="inp has-suf"><input type="number" id="loomWasteM" min="0" step="any" inputmode="decimal"><span class="suf">m</span></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="takeUpPct">Warp take-up <span class="hint">crimp</span></label>
+              <div class="inp has-suf"><input type="number" id="takeUpPct" min="0" step="any" inputmode="decimal"><span class="suf">%</span></div>
+            </div>
+            <div class="field">
+              <label for="warpWastePct">Warp yarn wastage <span class="hint">winding, sizing</span></label>
+              <div class="inp has-suf"><input type="number" id="warpWastePct" min="0" step="any" inputmode="decimal"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <div class="row3">
+            <div class="field">
+              <label for="warpSystem">Warp count system</label>
+              <select id="warpSystem" class="count-sys"></select>
+            </div>
+            <div class="field">
+              <label for="warpCount">Count</label>
+              <div class="inp"><input type="number" id="warpCount" min="0" step="any" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="warpPly">Ply</label>
+              <div class="inp"><input type="number" id="warpPly" min="1" step="1" inputmode="numeric"></div>
+            </div>
+          </div>
+
+          <h2 class="sec">Weft</h2>
+          <div class="row3">
+            <div class="field">
+              <label for="weftSystem">Weft count system</label>
+              <select id="weftSystem" class="count-sys"></select>
+            </div>
+            <div class="field">
+              <label for="weftCount">Count</label>
+              <div class="inp"><input type="number" id="weftCount" min="0" step="any" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="weftPly">Ply</label>
+              <div class="inp"><input type="number" id="weftPly" min="1" step="1" inputmode="numeric"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="weftWastePct">Weft yarn wastage <span class="hint">pirn ends, breaks</span></label>
+              <div class="inp has-suf"><input type="number" id="weftWastePct" min="0" step="any" inputmode="decimal"><span class="suf">%</span></div>
+            </div>
+          </div>
+
+          <h2 class="sec">Yarn purchase</h2>
+          <div class="field">
+            <label>Currency</label>
+            <div class="seg" role="group" aria-label="Currency">
+              <button type="button" data-cur="INR" aria-pressed="true">₹ INR</button>
+              <button type="button" data-cur="PHP" aria-pressed="false">₱ PHP</button>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="warpPrice">Warp yarn price per kg <span class="hint">your supplier's</span></label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="warpPrice" inputmode="decimal" placeholder="e.g. 400.00" autocomplete="off"></div>
+            </div>
+            <div class="field">
+              <label for="weftPrice">Weft yarn price per kg</label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="weftPrice" inputmode="decimal" placeholder="e.g. 400.00" autocomplete="off"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="packKg">Sold in packs of <span class="hint">cone / bundle</span></label>
+              <div class="inp has-suf"><input type="text" id="packKg" inputmode="decimal" autocomplete="off"><span class="suf">kg</span></div>
+            </div>
+            <div class="field">
+              <label for="taxPct"><span id="tax-name">GST</span> on yarn <span class="hint">check current rules</span></label>
+              <div class="inp has-suf"><input type="text" id="taxPct" inputmode="decimal" autocomplete="off"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <p class="fine" id="tax-hint"></p>
+        </section>
+
+        <section class="card sticky" aria-label="Result" aria-live="polite">
+          <h2>Loom setting</h2>
+          <div id="errors" class="note bad" hidden></div>
+          <div class="result-primary">
+            <div class="k">Total ends in the warp</div>
+            <div class="v" id="r-main">—</div>
+            <div class="sub" id="r-sub">—</div>
+          </div>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Body ends <span class="hint">EPI × width</span></td><td class="num" id="r-body">—</td></tr>
+              <tr><td>Selvedge ends <span class="hint">both sides</span></td><td class="num" id="r-selv">—</td></tr>
+              <tr><td>Dents used</td><td class="num" id="r-dents">—</td></tr>
+              <tr><td>Reed space <span class="hint">needed for the cloth width</span></td><td class="num" id="r-space">—</td></tr>
+              <tr><td>EPI this plan gives</td><td class="num" id="r-epi">—</td></tr>
+              <tr><td>Cloth length off the loom</td><td class="num" id="r-cloth">—</td></tr>
+              <tr><td>Picks to weave</td><td class="num" id="r-picks">—</td></tr>
+              <tr class="total"><td>Warp yarn <span class="hint">net → with wastage</span></td><td class="num" id="r-warp">—</td></tr>
+              <tr class="total"><td>Weft yarn <span class="hint">net → with wastage</span></td><td class="num" id="r-weft">—</td></tr>
+              <tr><td>Cloth weight, estimated</td><td class="num" id="r-gsm">—</td></tr>
+            </tbody>
+          </table>
+          <div id="warnings"></div>
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="reset" type="button">Reset to example</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Denting plan">
+        <h2>Denting plan</h2>
+        <div id="plan"></div>
+        <h3 class="sub3">Repeat, dent by dent</h3>
+        <div class="dents" id="dents" aria-label="Ends in each dent of one repeat"></div>
+        <h3 class="sub3">Reeds that dent this EPI evenly</h3>
+        <table class="breakdown">
+          <thead><tr><th>Ends per dent</th><th class="num">Reed count needed</th></tr></thead>
+          <tbody id="alts"></tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-label="Yarn purchase">
+        <h2>Yarn to buy</h2>
+        <table class="breakdown">
+          <thead><tr><th>Yarn</th><th class="num">Need</th><th class="num">Packs</th><th class="num">Buy</th><th class="num">Cost</th><th class="num"><span class="tax-name">GST</span></th><th class="num">Total</th></tr></thead>
+          <tbody id="buy"></tbody>
+        </table>
+        <p class="fine">Need = net yarn plus your wastage %, rounded up to whole grams; Buy = whole packs. Cost appears once a price per kg is entered.</p>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p><strong>Ends.</strong> Body ends = EPI × cloth width (width in inches), plus the extra selvedge ends on both sides. This is the usual textbook rule for warp ends.</p>
+        <p><strong>Denting.</strong> The reed count is turned into dents per inch (Stockport ÷ 2; metric ÷ 10 × 2.54). In the reed the ends sit wider than in the cloth because the weft pulls the cloth in, so the reed has to carry <code>EPI × (1 − contraction%)</code> ends per inch. Dividing by dents per inch gives the ends each dent must take. When that is not a whole number the calculator finds the shortest repeat (up to 8 dents) within 1% — for example 2.4 ends per dent becomes <code>2-2-3-2-3</code>, 12 ends in 5 dents — and spreads the heavier dents evenly. Selvedge ends are dented separately at your selvedge ends per dent.</p>
+        <p><strong>Lengths.</strong> Woven warp = warp length − loom waste. Cloth length = woven warp × (1 − take-up%). Picks = PPI × cloth length in inches.</p>
+        <p><strong>Yarn weight.</strong> Every count is converted to tex (grams per 1000 m): Ne → 590.54 ÷ Ne, Nm → 1000 ÷ Nm, denier ÷ 9; plies multiply the tex. Warp = total ends × warp length × tex ÷ 1000 grams. Weft = picks × reed space × tex ÷ 1000 grams, since each pick spans the reed. Wastage % is then added to each.</p>
+        <p><strong>Purchase.</strong> The gross need is rounded up to whole packs of the size you buy in, priced at your rate per kg in paise or centavos (whole numbers, no floating-point money), with your tax rate added on top.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>Width contraction, take-up and wastage vary with yarn, weave, sett and loom; the example values are starting points, not standards. Measure them on your own last warp when you can.</p>
+          <p>Ply twist contraction is ignored (it usually adds a few percent to the yarn needed) — cover it in your wastage %.</p>
+          <p>The tax rate is your input. Yarn GST in India depends on the fibre and HSN code, and VAT in the Philippines on your supplier's registration; rates change, so check current rules before using the figure on a purchase order.</p>
+          <p>One warp, one weft, plain sett. Stripes, checks, extra-warp or extra-weft designs (borders, pallu, supplementary weft) need a calculation per yarn.</p>
+        </details>
+        <div class="note">A planning aid for one warp — always check a sample width on the loom before winding the full warp.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/reed.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

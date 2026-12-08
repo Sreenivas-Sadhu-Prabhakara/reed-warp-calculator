@@ -1,0 +1,17 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:1.4fr 1fr .7fr; gap:12px; }
+@media (max-width:620px){ .row2, .row3 { grid-template-columns:1fr; } }
+section.card h2.sec { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+.hint { font-weight:400; color:var(--ink-3); font-size:.78rem; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:6px 0 0; }
+.sub3 { font-size:.92rem; margin:18px 0 8px; }
+.note.bad { border-left-color:var(--bad); color:var(--ink-2); }
+.note ul { margin:0; padding-left:18px; }
+.cols + section.card, section.card + section.card { margin-top:22px; }
+#plan p { margin:0 0 6px; color:var(--ink-2); }
+.dents { display:flex; gap:4px; flex-wrap:wrap; }
+.dent { min-width:34px; padding:8px 6px; text-align:center; font-family:var(--mono); font-weight:700; border:1px solid var(--line-2); border-radius:6px; background:color-mix(in srgb,var(--tool) 10%,var(--surface)); }
+.dent.heavy { background:color-mix(in srgb,var(--tool) 28%,var(--surface)); }
+.dent.empty { background:var(--surface-2); color:var(--ink-3); font-weight:400; }
+.breakdown thead th { font-size:.8rem; color:var(--ink-3); font-weight:600; }
+@media print { .cols.calc { grid-template-columns:1fr 1fr; } .sticky { position:static; } }
